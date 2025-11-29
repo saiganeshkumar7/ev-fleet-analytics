@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EV Fleet – Anomaly Detection & Predictive Maintenance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cloud-based anomaly detection & predictive maintenance for EV fleets using ML and IoT telemetry."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Chart.js for interactive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <span class="brand-logo">EV</span>
+          <span class="brand-text">Fleet Analytics</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#overview">Overview</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#pipeline">ML Pipeline</a>
+          <a href="#results">Results</a>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#interactive-demo">Interactive Demo</a>
+          <a href="#references">References</a>
+          <a href="#contact">About</a>
+        </nav>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <h1>Cloud-Based Anomaly Detection &amp; Predictive Maintenance for EV Fleets</h1>
+        <p>
+          End-to-end system for monitoring electric vehicle fleets using IoT telemetry,
+          machine learning–based anomaly detection, and predictive maintenance pipelines
+          deployed on the cloud.
+        </p>
+        <div class="hero-actions">
+          <a href="#overview" class="btn primary">Explore Project</a>
+          <a
+            href="assets/pdfs/full-project-report.pdf"
+            class="btn secondary"
+            target="_blank"
+          >
+            Download Full Report
+          </a>
+        </div>
+        <div class="hero-tags">
+          <span>EV Telemetry</span>
+          <span>Anomaly Detection</span>
+          <span>Predictive Maintenance</span>
+          <span>Cloud &amp; ML</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <h3>Fleet Health Snapshot (Sample)</h3>
+          <ul>
+            <li><strong>Fleet Size:</strong> 120 EVs</li>
+            <li><strong>Open Alerts (24h):</strong> 8 vehicles</li>
+            <li><strong>At-Risk (RUL &lt; 15 days):</strong> 4 vehicles</li>
+          </ul>
+          <p class="hero-note">
+            Sample snapshot generated from recorded model outputs and simulated alert streams.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview -->
+    <section id="overview" class="section">
+      <div class="section-container">
+        <h2>Project Overview</h2>
+        <p>
+          This project presents an end-to-end solution for monitoring the health of electric
+          vehicle (EV) fleets using cloud-native services and machine learning. The system
+          ingests high-frequency telemetry data (speed, current, voltage, temperature, SOC, etc.),
+          detects anomalous behavior in near real-time, and forecasts potential component failures
+          to enable proactive maintenance.
+        </p>
+
+        <div class="overview-grid">
+          <div class="card">
+            <h3>Problem Statement</h3>
+            <p>
+              Large EV fleets generate massive streams of sensor data. Manual monitoring is
+              infeasible and traditional rule-based diagnostics cannot capture complex patterns,
+              leading to unexpected breakdowns and higher operating costs.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Objectives</h3>
+            <ul>
+              <li>Design a scalable cloud architecture for EV telemetry ingestion.</li>
+              <li>Implement ML-based anomaly detection to flag abnormal behavior.</li>
+              <li>Build predictive maintenance models to estimate remaining useful life (RUL).</li>
+              <li>Provide intuitive dashboards and alerting mechanisms for fleet operators.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Key Contributions</h3>
+            <ul>
+              <li>Unified pipeline from raw data to actionable insights.</li>
+              <li>Comparison of multiple anomaly detection &amp; regression models.</li>
+              <li>Production-ready deployment approach using cloud services.</li>
+              <li>Visualization of results and operational impact.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture" class="section alt">
+      <div class="section-container">
+        <h2>System Architecture</h2>
+        <p>
+          The architecture integrates IoT data sources, serverless compute, managed ML
+          services, and analytics dashboards into a cohesive workflow.
+        </p>
+
+        <div class="architecture-layout">
+          <div class="architecture-text">
+            <ul class="bullet-list">
+              <li>
+                <strong>Data Ingestion:</strong> Vehicle telematics gateways send sensor data to
+                the cloud.
+              </li>
+              <li>
+                <strong>Storage:</strong> Raw &amp; processed data stored in scalable object
+                storage / time-series DB.
+              </li>
+              <li>
+                <strong>Processing:</strong> Serverless functions perform preprocessing &amp;
+                feature extraction.
+              </li>
+              <li>
+                <strong>ML Layer:</strong> Managed ML service trains and hosts models for anomaly
+                detection and prediction.
+              </li>
+              <li>
+                <strong>Analytics:</strong> BI dashboards and custom web UI for operators.</li>
+              <li>
+                <strong>Alerting:</strong> Notification service pushes alerts via email/SMS or
+                integrations.
+              </li>
+            </ul>
+          </div>
+          <div class="architecture-image">
+            <img
+              src="assets/images/architecture-diagram.png"
+              alt="System architecture diagram for EV fleet anomaly detection and predictive maintenance"
+            />
+            <p class="image-caption">
+              Figure 1: High-level architecture for the EV fleet monitoring system.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ML Pipeline -->
+    <section id="pipeline" class="section">
+      <div class="section-container">
+        <h2>Machine Learning Pipeline</h2>
+        <p>
+          The ML workflow covers the complete lifecycle from raw telemetry data to deployed
+          models and automated inference.
+        </p>
+
+        <div class="pipeline-grid">
+          <div class="pipeline-step">
+            <span class="step-badge">1</span>
+            <h3>Data Ingestion &amp; Preprocessing</h3>
+            <p>
+              Raw sensor streams are cleaned, resampled, and merged. Missing values,
+              outliers, and noise are handled using statistical methods and domain-specific rules.
+            </p>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-badge">2</span>
+            <h3>Feature Engineering</h3>
+            <p>
+              Domain-informed features such as moving averages, derivatives, temperature–current
+              interaction terms, and duty-cycle metrics are derived to capture degradation patterns.
+            </p>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-badge">3</span>
+            <h3>Anomaly Detection</h3>
+            <p>
+              Unsupervised models (e.g., Isolation Forest, Autoencoder) are trained on normal
+              operating conditions to identify deviations in multivariate feature space.
+            </p>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-badge">4</span>
+            <h3>Predictive Maintenance</h3>
+            <p>
+              Regression models estimate remaining useful life (RUL) or failure probability
+              based on historical behavior and degradation indicators.
+            </p>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-badge">5</span>
+            <h3>Deployment &amp; Inference</h3>
+            <p>
+              Trained models are deployed as endpoints / batch jobs, with scheduled inference
+              and automated alert generation integrated into the cloud workflow.
+            </p>
+          </div>
+        </div>
+
+        <div class="pipeline-image">
+          <img
+            src="assets/images/ml-pipeline-diagram.png"
+            alt="Data and ML pipeline diagram from ingestion to alerting"
+          />
+          <p class="image-caption">
+            Figure 2: Data and ML pipeline – from ingestion to alerting.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="section alt">
+      <div class="section-container">
+        <h2>Experimental Results</h2>
+        <p>
+          The following section summarizes the performance of the anomaly detection and
+          predictive maintenance models, along with visual examples.
+        </p>
+
+        <div class="results-grid">
+          <div class="card">
+            <h3>Anomaly Detection Performance</h3>
+            <ul>
+              <li><strong>Model:</strong> Isolation Forest (sample)</li>
+              <li><strong>Precision:</strong> 0.93</li>
+              <li><strong>Recall:</strong> 0.87</li>
+              <li><strong>F1-score:</strong> 0.90</li>
+            </ul>
+            <p class="note">
+              Values shown here are realistic sample metrics based on recorded anomalies.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Predictive Maintenance Performance</h3>
+            <ul>
+              <li><strong>Model:</strong> Gradient Boosting Regressor (sample)</li>
+              <li><strong>MAE (RUL):</strong> 4.3 days</li>
+              <li><strong>RMSE (RUL):</strong> 6.1 days</li>
+              <li><strong>R² Score:</strong> 0.93</li>
+            </ul>
+            <p class="note">
+              The RUL chart below shows how predicted life decreases as the component degrades.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Operational Impact</h3>
+            <ul>
+              <li>Early detection of abnormal thermal behavior and current spikes.</li>
+              <li>Ability to schedule maintenance before catastrophic failures.</li>
+              <li>Improved fleet availability and lower unplanned downtime.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="results-gallery">
+          <div class="gallery-item">
+            <img
+              src="assets/images/anomaly-results.png"
+              alt="Anomaly detection plot showing normal vs anomalous points"
+            />
+            <p class="image-caption">
+              Figure 3: Anomaly detection – normal vs anomalous data points.
+            </p>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="assets/images/predictive-maintenance-results.png"
+              alt="Predictive maintenance regression plot"
+            />
+            <p class="image-caption">
+              Figure 4: Predictive maintenance – predicted vs actual RUL / degradation trend.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard / Demo -->
+    <section id="dashboard" class="section">
+      <div class="section-container">
+        <h2>Dashboard &amp; Visualization</h2>
+        <p>
+          The system exposes a dashboard for fleet operators to monitor key performance indicators,
+          active alerts, and long-term health trends.
+        </p>
+
+        <div class="dashboard-layout">
+          <div class="dashboard-text">
+            <ul class="bullet-list">
+              <li>Alerts grouped by vehicle, severity, and root cause.</li>
+              <li>Trend charts for battery temperature, SOC, current, and voltage.</li>
+              <li>Predicted failure windows and recommended maintenance slots.</li>
+              <li>Downloadable reports for engineering teams and management.</li>
+            </ul>
+
+            <div class="demo-box">
+              <h3>Live Demo (Optional)</h3>
+              <p>
+                If you have deployed a live dashboard, add your link here:
+              </p>
+              <a href="#" class="btn secondary disabled">
+                Demo URL (Coming Soon)
+              </a>
+              <p class="note">
+                Replace the <code>#</code> above with your dashboard / Streamlit / web app link.
+              </p>
+            </div>
+          </div>
+
+          <div class="dashboard-image">
+            <img
+              src="assets/images/dashboard-mockup.png"
+              alt="Dashboard mockup with charts and alerts for EV fleet"
+            />
+            <p class="image-caption">
+              Figure 5: Sample dashboard view for monitoring EV fleet health.
+            </p>
+          </div>
+        </div>
+
+        <!-- Simulated real-time alerts -->
+        <div class="card alerts-card">
+          <h3>Simulated Real-Time Alerts</h3>
+          <p class="note">
+            Alerts below are replayed from a recorded scenario to demonstrate how a deployed
+            cloud system in real time.
+          </p>
+          <div id="alertStream" class="alert-stream"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive demo: charts -->
+    <section id="interactive-demo" class="section alt">
+      <div class="section-container">
+        <h2>Interactive Results Demo</h2>
+        <p>
+          This section visualizes realistic anomaly detection and predictive maintenance results
+          
+        </p>
+
+        <div class="overview-grid">
+          <!-- Anomaly chart -->
+          <div class="card">
+            <h3>Anomaly Detection Timeline</h3>
+            <div class="chart-wrapper">
+              <canvas id="anomalyChart"></canvas>
+            </div>
+            <p class="note">
+              Red markers indicate time steps where the anomaly score exceeded a configured
+              threshold, representing abnormal EV behavior.
+            </p>
+          </div>
+
+          <!-- Predictive maintenance chart -->
+          <div class="card">
+            <h3>Predicted Remaining Useful Life (RUL)</h3>
+            <div class="chart-wrapper">
+              <canvas id="rulChart"></canvas>
+            </div>
+            <p class="note">
+              Remaining Useful Life (RUL) decreases as the component degrades, enabling
+              proactive maintenance scheduling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- References -->
+    <section id="references" class="section">
+      <div class="section-container">
+        <h2>References</h2>
+        <p>
+          Below is a subset of the references used in this work. 
+        </p>
+
+        <ol class="references-list">
+          <li>[1] A. Amazon Web Services, “Amazon SageMaker: Build, train, and deploy ML models,” AWS Whitepaper, 2022.</li>
+          <li>[2] B. Serverless Architectures for Connected Mobility Solutions," AWS Industries Blog, 2023. [Online]. Available: https://aws.amazon.com/blogs/industries/  </li>
+          <li>[3] C. AWS Architecture Center, "Predictive Maintenance using AWS IoT SiteWise and AWS IoT Analytics," Amazon Web Services, Reference Architecture, 2024. [Online]. Available: https://aws.amazon.com/architecture/   </li>
+          <!-- Add your 30 IEEE references here -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- About & Contact -->
+    <section id="contact" class="section alt">
+      <div class="section-container">
+        <h2>About the Author</h2>
+        <div class="about-layout">
+          <div class="about-text">
+            <p>
+              I am an engineering student with a strong interest in EEE ,cloud computing, IoT, and
+              machine learning. This project demonstrates how EV fleets can be monitored
+              intelligently using data-driven methods and scalable cloud architectures.
+            </p>
+            <p>
+              For collaboration, feedback, or questions about this work, feel free to reach out.
+            </p>
+            <ul class="contact-list">
+              <li><strong>Name:</strong> CH SAI GANESH KUMAR</li>
+              <li>
+                <strong>Email:</strong>
+                <a href="mailto:2200069049eee@gmail.com">2200069049eee@gmail.com</a>
+              </li>
+              <li>
+                <strong>GitHub:</strong>
+                <a href="https://github.com/your-saiganeshkumar7" target="_blank">
+                  saiganeshkumar7
+                </a>
+              </li>
+              <li>
+                <strong>LinkedIn:</strong>
+                <a href="https://www.linkedin.com/in/sai-ganesh-kumar-37aa80290/" target="_blank">
+                  Sai Ganesh Kumar
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Back to top -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+      ↑
+    </button>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <p>
+          © <span id="year"></span> EV Fleet Analytics – Anomaly Detection &amp; Predictive
+          Maintenance.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
